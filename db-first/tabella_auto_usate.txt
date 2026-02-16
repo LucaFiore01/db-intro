@@ -1,0 +1,101 @@
+TABELLA: auto_usate
+
+DESCRIZIONE: Tabella per memorizzare i dati delle auto usate in vendita presso il concessionario
+
+CAMPI:
+
+id
+- Tipo: INT / BIGINT
+- Vincoli: PRIMARY KEY, AUTO_INCREMENT, NOT NULL
+- Descrizione: Identificativo univoco dell'auto
+
+marca
+- Tipo: VARCHAR(50)
+- Vincoli: NOT NULL
+- Descrizione: Marca dell'automobile (es. Fiat, BMW, Mercedes)
+
+modello
+- Tipo: VARCHAR(100)
+- Vincoli: NOT NULL
+- Descrizione: Modello dell'automobile (es. Punto, Serie 3, Classe A)
+
+anno_immatricolazione
+- Tipo: YEAR / INT
+- Vincoli: NOT NULL
+- Descrizione: Anno di prima immatricolazione del veicolo
+
+chilometraggio
+- Tipo: INT / BIGINT
+- Vincoli: NOT NULL
+- Descrizione: Chilometri percorsi dall'auto
+
+prezzo
+- Tipo: DECIMAL(10,2)
+- Vincoli: NOT NULL
+- Descrizione: Prezzo di vendita in euro
+
+colore
+- Tipo: VARCHAR(30)
+- Vincoli: NULL
+- Descrizione: Colore della carrozzeria
+
+tipo_carburante
+- Tipo: ENUM('benzina', 'diesel', 'gpl', 'metano', 'ibrido', 'elettrico')
+- Vincoli: NOT NULL
+- Descrizione: Tipo di alimentazione del veicolo
+
+tipo_cambio
+- Tipo: ENUM('manuale', 'automatico', 'semiautomatico')
+- Vincoli: NOT NULL
+- Descrizione: Tipo di cambio
+
+numero_porte
+- Tipo: TINYINT
+- Vincoli: NULL
+- Descrizione: Numero di porte dell'auto (3, 5, ecc.)
+
+cilindrata
+- Tipo: INT
+- Vincoli: NULL
+- Descrizione: Cilindrata del motore in cc
+
+potenza_cv
+- Tipo: INT
+- Vincoli: NULL
+- Descrizione: Potenza del motore in cavalli
+
+targa
+- Tipo: VARCHAR(10)
+- Vincoli: UNIQUE, NOT NULL
+- Descrizione: Targa del veicolo
+
+numero_telaio
+- Tipo: VARCHAR(17)
+- Vincoli: UNIQUE, NOT NULL
+- Descrizione: Numero di telaio (VIN - Vehicle Identification Number)
+
+proprietari_precedenti
+- Tipo: TINYINT
+- Vincoli: NULL
+- Descrizione: Numero di proprietari precedenti
+
+data_inserimento
+- Tipo: DATE / DATETIME
+- Vincoli: NOT NULL, DEFAULT CURRENT_DATE
+- Descrizione: Data di inserimento dell'auto in vendita
+
+stato_vendita
+- Tipo: ENUM('disponibile', 'prenotata', 'venduta')
+- Vincoli: NOT NULL, DEFAULT 'disponibile'
+- Descrizione: Stato attuale della vendita
+
+note
+- Tipo: TEXT
+- Vincoli: NULL
+- Descrizione: Note aggiuntive sull'auto (optional, accessori, condizioni, ecc.)
+
+
+INDICI:
+- PRIMARY KEY: id
+- UNIQUE: targa, numero_telaio
+- INDEX: marca, modello, anno_immatricolazione, prezzo, stato_vendita
